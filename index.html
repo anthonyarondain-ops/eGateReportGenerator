@@ -43,7 +43,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 @keyframes hazeLoading{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
 @media(prefers-reduced-motion:reduce){.haze-intro .smoke,.haze-intro-content,.haze-intro-loading:after{animation:none!important}.haze-intro{transition:none}}
 
-</style>
+ .kb-guide{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:13px 15px;margin:10px 0}.kb-guide summary{cursor:pointer;font-weight:700;color:var(--text)}.kb-guide p,.kb-guide li{color:#c2d5e5;font-size:13px}.kb-guide ul,.kb-guide ol{padding-left:22px}.kb-warning{border-left:3px solid var(--warn);padding:9px 12px;background:#2b2317;border-radius:7px;color:#ffe0a6!important}.kb-reference{margin-top:20px}</style>
 </head>
 <body>
 <div class="haze-intro" id="hazeIntro" role="status" aria-label="H.A.Z.E. starting">
@@ -133,7 +133,50 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 </div>
 </section>
 
-<section id="page-knowledge" class="page hidden"><div class="card"><h3>H.A.Z.E. Gate Knowledge Base</h3><p class="sub">Initial troubleshooting guidance for common e-Gate symptoms. Add verified site procedures as they become available.</p><div id="knowledgeList"></div></div></section>
+<section id="page-knowledge" class="page hidden">
+<div class="card">
+<h3>H.A.Z.E. Gate Knowledge Base</h3>
+<p class="sub">Technical references for e-Gate components, software, network, troubleshooting, required logs, and documented field incidents. Use as guidance; verify current site conditions and approved procedures.</p>
+<div id="knowledgeList"></div>
+<div class="kb-reference">
+<h3 style="margin-top:24px">Gates &amp; VDesk Troubleshooting – Required Logs Reference</h3>
+<p class="sub">Read-only guide. Use the relevant references when collecting evidence for investigation and coordination with the concerned support teams.</p>
+<details class="kb-guide"><summary>01 · RTO (Request Time-Out)</summary><ul><li>Event Viewer – Event ID 27</li><li>System Health Check – localhost:5105</li><li>System Health Check – localhost:5107</li></ul></details>
+<details class="kb-guide"><summary>02 · Monitoring Station Closed</summary><ul><li>Reliability Monitor logs</li><li>Event Viewer logs</li></ul><p>Purpose: Identify application crashes, unexpected closures, or system-related errors that may have caused the Monitoring Station to close.</p></details>
+<details class="kb-guide"><summary>03 · Gate Stuck at Blue / Obstruction</summary><ul><li>Component Status Check</li><li>Verify all components are online after the obstruction is removed.</li><li>Confirm that the gate returns to green status.</li></ul><p class="kb-warning">Important: Perform the Component Status Check after removing the obstruction and confirming that the gate has recovered.</p></details>
+<details class="kb-guide"><summary>04 · Door Misbehavior</summary><ul><li>Hall logs</li><li>System Health Check logs</li></ul></details>
+<details class="kb-guide"><summary>05 · Gate Stuck at Red (Remove Your Passport)</summary><ul><li>Transaction logs</li><li>Document Reader logs</li></ul><p>Purpose: Investigate the affected passport transaction and identify possible document reader processing issues.</p></details>
+<details class="kb-guide"><summary>06 · VDesk Enters Sleep Mode</summary><ul><li>Event Viewer – Event ID 42 (Kernel-Power)</li></ul><p>Purpose: Identify when the VDesk entered sleep mode and review the corresponding system event.</p></details>
+<details class="kb-guide"><summary>07 · Passport Reader Blinking</summary><ul><li>Component Status Check</li><li>System Health Check logs</li><li>Document Reader logs</li></ul><p class="kb-warning">Important: Verify the document reader's component status and confirm whether it is online. Collect the corresponding logs to help identify possible communication or hardware-related issues.</p></details>
+
+<h3 style="margin-top:26px">E-Gate Components &amp; Hardware Reference</h3>
+<details class="kb-guide"><summary>Passport Scanner / Regula</summary><p>Reference component for passport image capture and document-reader processing. For incomplete, missing, or unusual passport captures, preserve the affected transaction details and collect Document Reader logs. Do not conclude a reader fault from a single inconsistent observation without supporting evidence.</p></details>
+<details class="kb-guide"><summary>Sensors – Entry, Footer, Before, Safety and Exit</summary><p>Use the approved Component Status Check and visual inspection to document sensor state. Record which sensor indicator is active or blinking, whether an obstruction is present, and whether the status changes after safe obstruction removal. Never bypass safety sensors or reach into moving gate panels.</p></details>
+<details class="kb-guide"><summary>Out-module Receiver / Door Module</summary><p>Document receiver and door behavior, including abnormal opening/closing or a gate remaining blue. Inspect only under approved site procedures. Record the component status and post-repair passenger-test result. Do not force doors or handle moving mechanisms.</p></details>
+
+<h3 style="margin-top:26px">Software &amp; Monitoring Reference</h3>
+<details class="kb-guide"><summary>VBHost, VBServices and VBPeripherals</summary><p>These are software/service names referenced in H.A.Z.E. field troubleshooting. When a service is reported stopped or an application is unresponsive, record the exact process/service name, observed state, timestamp, relevant Event Viewer or Reliability Monitor evidence, action taken, and verification result. Restart only when authorized.</p></details>
+<details class="kb-guide"><summary>Components.json and Monitoring Station</summary><p>Components.json and the Monitoring Station are existing technical reference topics in the H.A.Z.E. environment. Preserve the exact filename and application error details when documenting a case. Do not infer a cause from a monitoring display alone.</p></details>
+<details class="kb-guide"><summary>VDesk / Windows Event Logs</summary><p>For sleep-mode investigation, refer to Event Viewer – Event ID 42 (Kernel-Power). For application closure, use Reliability Monitor and Event Viewer logs. Capture relevant timestamps and event details for correlation.</p></details>
+
+<h3 style="margin-top:26px">Network Reference</h3>
+<details class="kb-guide"><summary>Gate IP Reference</summary><p>Previously documented sample mapping: G01–G12 correspond to host addresses ending in .4 through .15, respectively. The complete subnet and current assignments must be verified against the approved site network reference before use. Do not assume these sample addresses apply to every terminal or gate group.</p></details>
+<details class="kb-guide"><summary>Connectivity Diagnostics</summary><p>Record the tested source device, destination IP, timestamp, and actual ping or health-check result. Use only approved, read-only connectivity tests from an authorized workstation. Do not scan, reconfigure, unplug, or reset production network equipment without explicit authorization.</p></details>
+
+<h3 style="margin-top:26px">Documented Field Incident References</h3>
+<details class="kb-guide"><summary>T3 Arrival – Gate 19: Faulty Out-module Receiver</summary><p>Documented observation: Gate 19 remained blue. Following a successful transaction, visual inspection found the out-module receiver sensor blinking and the exit door opening and closing. The receiver was checked and found faulty, then replaced. A passenger test after replacement was reported successful.</p><p><strong>Verified finding:</strong> Faulty out-module receiver. <strong>Verification:</strong> Passenger test reported OK after replacement.</p></details>
+<details class="kb-guide"><summary>T3 Arrival – Gate 09: Footer Sensor</summary><p>Documented case: Gate 09 showed a blue status with a blinking footer sensor. The reported action was to clean and reseat the sensor, restart as performed under the site procedure, and test. A separate documented case noted Health Check OK while VBHost was stopped; the service was restarted and the test was reported OK. Keep these as separate observations unless the incident record confirms they belong to the same event.</p></details>
+<details class="kb-guide"><summary>T3 Arrival – Gate 20: VBHost</summary><p>Documented case: Gate 20 was reported offline and VBHost_x64.exe had stopped. Record the exact service state, event evidence, action performed, and post-action verification when handling similar cases.</p></details>
+<details class="kb-guide"><summary>T3 Arrival – Gate 13: Monitoring Status</summary><p>Documented case: Gate 13 was reported red. Upon arrival, it was already green; the gate was temporarily disabled for inspection. The reported root cause was VBHost_x64.exe stopping unexpectedly, resulting in a red status in the monitoring application. Preserve the original event evidence when available.</p></details>
+<details class="kb-guide"><summary>T1 Arrival / Departure – Error Communicating Service</summary><p>Documented observation: Error Communicating Service and fluctuating external-service behavior were reported in T1 Arrival and Departure. Client-side access was unavailable during the investigation. Backend or infrastructure cause was suspected but not confirmed. Root cause remains undetermined unless supported by server-side or network evidence.</p></details>
+<details class="kb-guide"><summary>T3 Software Package Update – December 2026</summary><p>Documented activity: New software package installation was performed remotely, including uninstalling the previous package, installing the new package, passenger testing, and monitoring. Observations included occasional missing or partial passport captures and blurred captures that were still followed by successful face matching. The behavior was inconsistent, and repeating the transaction on the same gate could succeed. Treat these as observations, not a confirmed root cause.</p></details>
+
+<h3 style="margin-top:26px">Incident Documentation Standards</h3>
+<details class="kb-guide"><summary>Official H.A.Z.E. Incident Report Format</summary><ol><li>Incident Details</li><li>Action Taken</li><li>Root Cause</li><li>Resolution</li><li>Test / Verification Result</li><li>Recommendation</li></ol><p>Default Technician ID: A007. Use Philippine date and time. Identify the affected gate. Use evidence-based wording and document only actions actually performed.</p></details>
+<details class="kb-guide"><summary>Evidence and Root Cause Rules</summary><ul><li>Separate reported symptoms, direct observations, diagnostic findings, and verified root causes.</li><li>Do not state a suspected cause as confirmed.</li><li>If evidence is insufficient, use Unknown / Undetermined – Further Investigation Required.</li><li>Record actual test and verification results; do not invent successful outcomes.</li><li>Keep original log names, Event IDs, process names, and component names unchanged.</li></ul></details>
+</div>
+</div>
+</section>
 <section id="page-procedure" class="page hidden">
 <div class="card">
   <div class="procedure-head">
